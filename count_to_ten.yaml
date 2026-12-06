@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: count-to-ten-deployment
+  labels:
+    app: count-to-ten
+spec:
+  selector:
+    matchLabels:
+      app: count-to-ten
+  replicas: 3
+  template:
+    metadata:
+      labels:
+        app: count-to-ten
+    spec:
+      containers:
+      - name: count-to-ten
+        image: count_to_ten:v1
+        imagePullPolicy: Never
+        resources:
+          requests:
+            memory: 32Mi
+            cpu: 50m
+          limits:
+            memory: 64Mi
+            cpu: 100m
